@@ -5,8 +5,8 @@ import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertDaySchema, insertSlotSchema, insertOptionSchema, type InsertDay, type InsertSlot, type InsertOption } from "@shared/schema";
-import { useCreateDay, useCreateSlot, useCreateOption } from "@/hooks/use-itinerary";
-import { Plus, Clock, MapPin, Image as ImageIcon, DollarSign } from "lucide-react";
+import { useCreateDay, useCreateSlot, useCreateOption, useUpdateOption } from "@/hooks/use-itinerary";
+import { Plus, Clock, MapPin, Image as ImageIcon, DollarSign, Pencil } from "lucide-react";
 import { useState } from "react";
 import { z } from "zod";
 
@@ -188,6 +188,81 @@ export function AddOptionDialog({ slotId }: { slotId: number }) {
 
           <Button type="submit" className="w-full bg-primary text-white" disabled={createOption.isPending}>
             {createOption.isPending ? "Đang lưu..." : "Lưu lựa chọn"}
+          </Button>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+// === EDIT OPTION ===
+export function EditOptionDialog({ option, trigger }: { option: any, trigger?: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  // We'll assume useUpdateOption is available or will be added
+  const updateOption = useUpdateOption(); 
+  
+  const form = useForm<z.infer<typeof formOptionSchema>>({
+    resolver: zodResolver(formOptionSchema),
+    defaultValues: {
+      slotId: option.slotId,
+      title: option.title,
+      description: option.description || "",
+      locationUrl: option.locationUrl || "",
+      imageUrl: option.imageUrl || "",
+      cost: option.cost || 0,
+    }
+  });
+
+  const onSubmit = (data: z.infer<typeof formOptionSchema>) => {
+    updateOption.mutate({ id: option.id, ...data }, {
+      onSuccess: () => {
+        setOpen(false);
+      }
+    });
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        {trigger || (
+           <Button variant="ghost" size="icon" className="h-8 w-8 text-gray-400 hover:text-blue-500">
+             <Pencil className="w-4 h-4" />
+           </Button>
+        )}
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-[500px]">
+        <DialogHeader>
+          <DialogTitle className="font-display text-2xl text-primary">Sửa lựa chọn</DialogTitle>
+        </DialogHeader>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 mt-2">
+          <div className="space-y-2">
+            <Label>Tên địa điểm / món ăn</Label>
+            <Input {...form.register("title")} placeholder="Phở bò, Cafe..." />
+          </div>
+          
+          <div className="space-y-2">
+            <Label>Mô tả ngắn</Label>
+            <Input {...form.register("description")} placeholder="Ngon, view đẹp..." />
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label className="flex items-center gap-1"><DollarSign className="w-3 h-3" /> Chi phí dự kiến</Label>
+              <Input type="number" {...form.register("cost")} placeholder="0" />
+            </div>
+            <div className="space-y-2">
+              <Label className="flex items-center gap-1"><MapPin className="w-3 h-3" /> Link Google Maps</Label>
+              <Input {...form.register("locationUrl")} placeholder="https://maps..." />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label className="flex items-center gap-1"><ImageIcon className="w-3 h-3" /> Link ảnh (URL)</Label>
+            <Input {...form.register("imageUrl")} placeholder="https://..." />
+          </div>
+
+          <Button type="submit" className="w-full bg-primary text-white" disabled={updateOption.isPending}>
+            {updateOption.isPending ? "Đang lưu..." : "Lưu thay đổi"}
           </Button>
         </form>
       </DialogContent>

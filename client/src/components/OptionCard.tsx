@@ -1,9 +1,10 @@
 import { type Option } from "@shared/schema";
 import { useDeleteOption, useToggleOptionSelection } from "@/hooks/use-itinerary";
-import { MapPin, DollarSign, Trash2, Heart, ExternalLink } from "lucide-react";
+import { MapPin, DollarSign, Trash2, Heart, ExternalLink, Pencil } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
+import { EditOptionDialog } from "./AddDialogs";
 
 interface OptionCardProps {
   option: Option;
@@ -67,14 +68,28 @@ export function OptionCard({ option }: OptionCardProps) {
             <h4 className={cn("font-bold text-lg", option.isSelected ? "text-pink-600" : "text-gray-800")}>
               {option.title}
             </h4>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="text-gray-300 hover:text-red-500 hover:bg-red-50 -mt-1 -mr-1 h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity"
-              onClick={() => deleteOption.mutate(option.id)}
-            >
-              <Trash2 className="w-4 h-4" />
-            </Button>
+            <div className="flex gap-1">
+              <EditOptionDialog 
+                option={option} 
+                trigger={
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="text-gray-300 hover:text-blue-500 hover:bg-blue-50 -mt-1 h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity"
+                  >
+                    <Pencil className="w-4 h-4" />
+                  </Button>
+                }
+              />
+              <Button
+                variant="ghost"
+                size="icon"
+                className="text-gray-300 hover:text-red-500 hover:bg-red-50 -mt-1 -mr-1 h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity"
+                onClick={() => deleteOption.mutate(option.id)}
+              >
+                <Trash2 className="w-4 h-4" />
+              </Button>
+            </div>
           </div>
           
           {option.description && (
