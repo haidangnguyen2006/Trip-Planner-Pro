@@ -4,7 +4,7 @@ import { DayView } from "@/components/Itinerary";
 import { AddDayDialog } from "@/components/AddDialogs";
 import { CostCalculator } from "@/components/CostCalculator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Heart, Loader2, Calendar } from "lucide-react";
+import { Heart, Loader2, Calendar, Trash2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
