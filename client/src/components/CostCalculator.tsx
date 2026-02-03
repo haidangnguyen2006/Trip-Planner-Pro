@@ -58,7 +58,7 @@ export function CostCalculator() {
               <div className="h-px bg-pink-100 w-full" />
               
               <p className="text-sm text-gray-400 italic text-center">
-                "Tiền không mua được hạnh phúc, nhưng mua được vé đi chơi với em!" ❤️
+                "Tiền ko quan trọng, quan trọng là phải có tiền để dẫn bé iu của anh đi chơi!" ❤️
               </p>
             </div>
           </motion.div>

@@ -42,7 +42,7 @@ export default function Home() {
           transition={{ duration: 0.8 }}
         >
           <h1 className="font-display text-4xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-rose-600 mb-4 drop-shadow-sm p-4 leading-tight">
-            Chuyến đi chơi Tết <br className="md:hidden" /> của Bill và Ngọng
+            DaLat With<br className="md:hidden" /> Bill và Ngọng
           </h1>
           <div className="flex items-center justify-center gap-2 text-gray-500 font-medium bg-white/50 backdrop-blur-sm inline-flex px-4 py-2 rounded-full border border-pink-100 shadow-sm">
             <Heart className="w-4 h-4 text-red-500 fill-current heart-beat" />
