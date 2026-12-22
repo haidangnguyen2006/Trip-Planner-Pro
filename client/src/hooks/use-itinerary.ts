@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { api, buildUrl, type CreateDayRequest, type CreateSlotRequest, type CreateOptionRequest, type UpdateOptionRequest } from "@shared/routes";
+import { api, buildUrl } from "@shared/routes";
+import type { CreateDayRequest, CreateSlotRequest, CreateOptionRequest, UpdateOptionRequest } from "@shared/schema";
 
 // ============================================
 // DAYS (and full hierarchy)
